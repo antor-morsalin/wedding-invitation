@@ -1,0 +1,436 @@
+/* Draft 06. The original stylesheet supplies the invitation and its ornaments. */
+.entrance {
+  --gate-time: 6.15s;
+  --jamb: clamp(17px, calc((100vw - 96vh) / 2), 23vw);
+  --lintel: clamp(25px, 5.6vh, 58px);
+  --sill: clamp(18px, 3.6vh, 36px);
+  perspective: none;
+  animation: gateDissolve var(--gate-time) linear both;
+}
+.gate-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 51%;
+  animation: gateApproach var(--gate-time) linear both;
+}
+.gate-camera > .door-frame {
+  inset: var(--lintel) var(--jamb) var(--sill);
+  perspective: 1450px;
+  perspective-origin: 50% 51%;
+}
+.gate-camera .door {
+  flex: 0 0 50%;
+  backface-visibility: hidden;
+  transition: none;
+  animation: gateLeaf var(--gate-time) linear both;
+}
+.gate-camera .left-door { --swing: -97deg; }
+.gate-camera .right-door { --swing: 97deg; }
+.gate-camera .door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(var(--shade-angle, 90deg), #230a1740, transparent 57%, #f2c57f40);
+  opacity: 0;
+  animation: turningBrass var(--gate-time) linear both;
+}
+.right-door { --shade-angle: 270deg; }
+.gate-inlay {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  height: 14%;
+  background: url("../assets/gate-inlay.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 1px #210812);
+}
+.inlay-upper { top: 18.5%; }
+.inlay-lower { bottom: 12%; }
+.gate-camera .door-medallion {
+  color: #e8c78a;
+  filter: drop-shadow(0 1.6px .6px #280812) drop-shadow(0 0 9px #cba16745);
+}
+.gate-camera .knocker {
+  top: 60%;
+  width: clamp(19px, 3.2vw, 39px);
+  height: clamp(23px, 3.6vw, 43px);
+  border-width: clamp(3px, .4vw, 5px);
+  border-color: #f0d49a #ab7a3e #815831 #d7af6c;
+  box-shadow: 0 0 0 1px #5c3828, inset 0 1px 2px #24121a, 0 3px 1px #35141b, 0 7px 6px #220a12a6;
+  background: transparent;
+}
+.knocker::before {
+  content: "";
+  position: absolute;
+  top: -27%;
+  left: 50%;
+  width: 48%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid #80603b;
+  background: radial-gradient(circle at 34% 27%, #f0d79e, #b78d52 37%, #5b3723 80%);
+  box-shadow: 0 1px 1px #200b12;
+}
+.gate-jamb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--jamb) + 1px);
+  overflow: hidden;
+  background:
+    url("../assets/gilded-lattice.svg") center / clamp(100px, 12vw, 178px),
+    radial-gradient(ellipse at 68% 42%, #642037, #400e21 67%, #270912);
+}
+.jamb-left { left: 0; }
+.jamb-right { right: 0; transform: scaleX(-1); }
+.gate-jamb::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--lintel) + 2%) clamp(7px, 3.8vw, 52px) calc(var(--sill) + 2%) 13%;
+  border: 1px solid #bc915c99;
+  outline: 1px solid #361023;
+  outline-offset: 4px;
+  box-shadow: inset 0 0 0 5px #25091470, inset 0 0 0 6px #c398613d, inset 0 0 25px #220911b3;
+  background: linear-gradient(90deg, #2b091825, #360f214c 50%, #300c1c25);
+}
+.gate-jamb::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: clamp(9px, 2.6vw, 37px);
+  background: linear-gradient(90deg, #260b14, #6c422d 8%, #dfbf86 12%, #a77c48 16%, #41202a 24%, #6e3b37 39%, #e2bc78 48%, #976d40 59%, #452126 65%, #30101b 83%, #c7a069 89%, #382023);
+  box-shadow: -4px 0 9px #290a1780;
+}
+.gate-cornice, .gate-sill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background:
+    url("../assets/chased-band.svg") center / auto 45% repeat-x,
+    linear-gradient(#3b1420, #bc935d 7%, #edcc91 10%, #805733 14%, #330c19 20%, #4c1729 40%, #581a2e 64%, #300d19 79%, #c69f64 85%, #755031 92%, #210a10);
+  box-shadow: 0 3px 6px #240612ab;
+}
+.gate-cornice { top: 0; height: calc(var(--lintel) + 1px); }
+.gate-sill { bottom: 0; height: calc(var(--sill) + 1px); transform: scaleY(-1); }
+.gate-spandrel {
+  position: absolute;
+  top: calc(var(--lintel) - 1px);
+  left: calc(var(--jamb) - 1px);
+  right: calc(var(--jamb) - 1px);
+  height: clamp(68px, 17vh, 140px);
+  background: url("../assets/gate-spandrel.svg") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 2px #24071199);
+}
+.gate-camera .door-crown { pointer-events: none; }
+.gate-camera .entrance-seal {
+  z-index: 3;
+  animation: sealRelease var(--gate-time) linear both;
+}
+.gate-camera .entrance-seal small {
+  padding-inline: 7px;
+  text-shadow: 0 1px 3px #200811, 0 0 6px #200811;
+  background: linear-gradient(90deg, transparent, #380c1de8 19%, #380c1de8 81%, transparent);
+}
+.seal-ring, .hero h1 em, .closing .signature, footer p {
+  font-family: "Snell Roundhand", "Segoe Script", "Dancing Script", "URW Chancery L", "Z003", cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+}
+.seal-ring {
+  font-size: clamp(31px, 4.2vw, 48px);
+  gap: .09em;
+}
+.seal-ring i, .closing .signature em { font-style: inherit; }
+.gate-light {
+  position: absolute;
+  inset: -16% -8%;
+  transform-origin: 50% 54%;
+  background:
+    radial-gradient(ellipse 16% 51% at 50% 54%, #ffe5b5c9, #f0bc7899 23%, #d99a5b35 58%, transparent 92%),
+    radial-gradient(ellipse 45% 66% at 50% 54%, #edb8734d, #c58a5127 42%, transparent 80%);
+  opacity: 0;
+  animation: vestibuleGlow var(--gate-time) linear both;
+}
+@keyframes gateApproach {
+  0%, 6% { transform: scale(1); animation-timing-function: cubic-bezier(.32,.03,.22,1); }
+  33%, 42% { transform: scale(1.095); animation-timing-function: cubic-bezier(.37,.06,.32,1); }
+  100% { transform: scale(1.145); }
+}
+@keyframes gateLeaf {
+  0%, 41% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(.52,.035,.23,.99); }
+  99%, 100% { transform: rotateY(var(--swing)); }
+}
+@keyframes turningBrass { 0%, 43%, 100% { opacity: 0; } 67% { opacity: .65; } }
+@keyframes sealRelease {
+  0%, 34% { opacity: 1; transform: translate(-50%, -50%); }
+  45%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.025); }
+}
+@keyframes vestibuleGlow {
+  0%, 41% { opacity: 0; transform: scale(.22, .96); animation-timing-function: ease-out; }
+  59% { opacity: .94; transform: scale(.88, 1); }
+  72% { opacity: .82; transform: scale(1.23, 1.025); }
+  86% { opacity: .45; transform: scale(1.52, 1.05); }
+  100% { opacity: 0; transform: scale(1.74, 1.075); }
+}
+@keyframes gateDissolve {
+  0%, 73% { opacity: 1; animation-timing-function: cubic-bezier(.37,0,.24,1); }
+  99% { opacity: 0; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Feather the original cover lattice into the outer margins of each page. */
+.engraved-margins {
+  --engraving: .44;
+  --margin-width: clamp(28px, calc((100% - 680px) / 2), 31%);
+  position: absolute;
+  inset: 16px;
+  z-index: 0;
+  pointer-events: none;
+}
+.engraved-margins::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/gilded-lattice.svg") center top / clamp(92px, 11.5vw, 160px);
+  opacity: var(--engraving);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent var(--margin-width), transparent calc(100% - var(--margin-width)), #000);
+  mask-image: linear-gradient(90deg, #000, transparent var(--margin-width), transparent calc(100% - var(--margin-width)), #000);
+}
+.engraved-margins::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  width: clamp(82px, 16vw, 208px);
+  aspect-ratio: 1;
+  background: url("../assets/filigree-corner.svg") center / contain no-repeat;
+  transform: scaleY(-1);
+  opacity: .65;
+}
+.dark-section .engraved-margins { --engraving: .37; }
+.verses .engraved-margins { --engraving: .32; }
+.venue-card::before, .venue-card::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: clamp(28px, 5vw, 52px);
+  aspect-ratio: 1;
+  background: url("../assets/filigree-corner.svg") center / contain no-repeat;
+  opacity: .65;
+  pointer-events: none;
+}
+.venue-card::after { left: auto; right: 10px; transform: scaleX(-1); }
+.closing .engraved-margins { --engraving: .54; }
+.closing-frame {
+  position: absolute;
+  z-index: 0;
+  inset: clamp(32px, 5.1vw, 61px) max(19px, calc((100% - 1010px) / 2));
+  pointer-events: none;
+  border: 1px solid #aa804585;
+  outline: 1px solid #b08a4e55;
+  outline-offset: 4px;
+  box-shadow: inset 0 0 30px #dbb87019, 0 0 28px #dfbf7c17;
+  background: radial-gradient(ellipse at 50% 33%, #fffbe542, transparent 65%);
+}
+.closing-headpiece, .closing-tailpiece {
+  position: absolute;
+  left: 50%;
+  width: clamp(145px, 28vw, 350px);
+  aspect-ratio: 7;
+  transform: translate(-50%, -50%);
+  background: url("../assets/closing-ornament.svg") center / contain no-repeat,
+              radial-gradient(ellipse, #f8edd7 5%, #f9edd6 38%, transparent 73%);
+}
+.closing-headpiece { top: 0; }
+.closing-tailpiece { top: 100%; width: clamp(110px, 20vw, 242px); }
+.closing.has-arrived .closing-headpiece,
+.closing.has-arrived .closing-tailpiece {
+  animation: closingGilding 2.3s ease-out both;
+}
+.closing.has-arrived .closing-tailpiece { animation-delay: .18s; }
+@keyframes closingGilding {
+  0% { opacity: .48; }
+  44% { filter: drop-shadow(0 0 4px #e4b75aaf); }
+  100% { opacity: 1; filter: drop-shadow(0 0 0 transparent); }
+}
+
+#guest-name { font-family: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif; }
+.verse-ref { position: relative; }
+.verse-ref::after { content: ""; position: absolute; inset: -12px -6px; }
+.celestial-moon { animation: crescentDrift 10.8s ease-in-out infinite alternate; }
+@keyframes crescentDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(-9deg); }
+  53% { transform: translate3d(-33px, 21px, 0) rotate(0deg); }
+  100% { transform: translate3d(19px, 39px, 0) rotate(11deg); }
+}
+
+/* Section-local coordinates keep the insects and their dust on the same sheet. */
+.motion-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.motion-field .butterfly {
+  top: 0;
+  left: 0;
+  right: auto;
+  opacity: var(--flight-opacity, 0);
+  width: var(--wing-span, 29px);
+  animation: none;
+  transform-origin: center;
+  filter: drop-shadow(0 1.4px 1.4px #4c241d63);
+}
+.motion-field .butterfly-shape { transform: none; }
+.motion-field .wing {
+  fill: var(--wing-tone, #d5aa68);
+  stroke: #f8deab;
+  stroke-width: .95;
+  transform-origin: 50% 52%;
+  animation: giltWingBeat var(--beat, .73s) cubic-bezier(.43,.04,.35,1) infinite;
+  animation-delay: var(--wing-offset, -.2s);
+}
+.motion-field .wing-right { animation-delay: calc(var(--wing-offset, -.2s) - .035s); }
+.motion-field .wing-veins { fill: none; stroke: #96682f; stroke-width: 1.12; }
+@keyframes giltWingBeat {
+  0%, 100% { transform: scaleX(.97) skewY(-.8deg); }
+  39% { transform: scaleX(.32) skewY(3deg); }
+  68% { transform: scaleX(.89); }
+}
+.gold-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: #f6dba3;
+  box-shadow: 0 0 2.5px #e3ae6dc9;
+  transform-origin: center;
+  animation: dustFade var(--life, 1.4s) linear both;
+}
+.light-section .gold-mote {
+  background: radial-gradient(circle at 36% 30%, #efcd87 8%, #a56b2b 40%, #875323 87%);
+  box-shadow: 0 0 0 .45px #845024b8, 0 0 1.5px #b47d3666;
+}
+@keyframes dustFade {
+  0% { opacity: .45; transform: scale(.72); }
+  12% { opacity: .96; transform: scale(1); }
+  50% { opacity: .76; transform: scale(.9); }
+  100% { opacity: 0; transform: scale(.38); }
+}
+.petal-layer {
+  --fall-distance: 102vh;
+  --drift: clamp(3px, 1.15vw, 17px);
+}
+.petal-layer .petal {
+  top: -16px;
+  left: var(--petal-inset);
+  width: var(--petal-size, 9px);
+  height: calc(var(--petal-size, 9px) * 1.45);
+  border-radius: 72% 31% 66% 37% / 66% 37% 70% 39%;
+  background: linear-gradient(134deg, var(--petal-rim, #e7b1ae) 4%, var(--petal-color, #be7c88) 53%, var(--petal-fold, #915767) 91%);
+  box-shadow: inset .6px .6px .5px #fff1d44d, 0 .7px .9px #38111d30;
+  animation: roseDescent var(--fall-time, 15s) linear var(--fall-offset, -5s) infinite;
+}
+.petal-layer .from-right { left: auto; right: var(--petal-inset); }
+@keyframes roseDescent {
+  0% { transform: translate3d(0, 0, 0) rotate(-21deg) scaleX(.75); opacity: 0; }
+  8% { opacity: var(--petal-alpha, .79); }
+  27% { transform: translate3d(var(--drift), calc(var(--fall-distance) * .27), 0) rotate(64deg) scaleX(.94); }
+  52% { transform: translate3d(calc(var(--drift) * -.48), calc(var(--fall-distance) * .52), 0) rotate(145deg) scaleX(.54); }
+  76% { transform: translate3d(calc(var(--drift) * .77), calc(var(--fall-distance) * .76), 0) rotate(216deg) scaleX(.93); }
+  90% { opacity: var(--petal-alpha, .79); }
+  100% { transform: translate3d(0, var(--fall-distance), 0) rotate(305deg) scaleX(.68); opacity: 0; }
+}
+.motion-managed section:not(.in-view) :is(.petal, .wing, .bridge-water, .celestial-moon, .sky-glimmer, .lantern, .scroll-cue span),
+.motion-resting :is(.petal, .wing, .bridge-water, .celestial-moon, .sky-glimmer, .lantern, .scroll-cue span) {
+  animation-play-state: paused;
+}
+@media (max-width: 520px) {
+  .gate-camera .door-inset { inset-inline: 7%; }
+  .gate-inlay { left: 8%; width: 84%; }
+  .gate-jamb::before { display: none; }
+  .engraved-margins { inset: 13px; --margin-width: 36px; }
+  .closing-frame { inset-inline: 17px; }
+  .closing .engraved-margins { --engraving: .42; }
+  .celestial-moon { animation-name: crescentDriftSmall; animation-duration: 10s; }
+}
+@media (max-height: 650px) {
+  .gate-camera .knocker { top: 64%; }
+}
+@media (min-width: 521px) and (max-width: 940px) {
+  .petal-layer { --drift: clamp(2px, calc((100vw - 790px) * .035), 5px); }
+  .petal-layer .petal { left: min(var(--petal-inset), 5px); }
+  .petal-layer .from-right { left: auto; right: min(var(--petal-inset), 5px); }
+}
+@keyframes crescentDriftSmall {
+  0% { transform: translate3d(0, 0, 0) rotate(-9deg); }
+  54% { transform: translate3d(-33px, 19px, 0) rotate(1deg); }
+  100% { transform: translate3d(20px, 38px, 0) rotate(12deg); }
+}
+/* Also honor a live OS preference change before the next viewport resize. */
+.reduced-motion .entrance, .reduced-motion .motion-field, .reduced-motion .petal-layer {
+  display: none !important;
+}
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance, .motion-field, .petal-layer { display: none !important; }
+  .closing-frame i, .celestial-moon { animation: none !important; }
+}
+/* The full sound label returns when the space beside it is clear. */
+@media (max-width: 700px) {
+  .audio-dock.in-margin { right: env(safe-area-inset-right, 0px); }
+  .audio-dock.in-margin > button {
+    position: relative;
+    justify-content: flex-end;
+    width: 46px;
+    min-width: 46px;
+    height: 48px;
+    padding: 0 2px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .audio-dock.in-margin > button::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 21px;
+    border: 1px solid #cfa96d;
+    border-right: 0;
+    border-radius: 13px 0 0 13px;
+    background: linear-gradient(105deg, #6a2039, #360b1b);
+    box-shadow: -1px 1px 3px #310c1826;
+  }
+  .audio-dock.in-margin svg { position: relative; width: 16px; height: 16px; }
+  .audio-dock.in-margin button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .audio-dock.in-margin button:focus-visible { outline-offset: -3px; }
+}
+@media print {
+  .motion-field, .petal-layer { display: none; }
+}
+
+/* Gate initials only: upright royal serif, not cursive. */
+.gate-camera .seal-ring { font-family: var(--serif); font-style: normal; font-weight: 600; }
+.gate-camera .seal-ring i { font-family: inherit; font-style: normal; font-weight: 500; }
+
+/* Tap-to-enter: preserve the closed gate and its original motion sequence. */
+html.gate-active, html.gate-active body { overflow: hidden; overscroll-behavior: none; }
+.entrance.gate-waiting, .entrance.gate-waiting *, .entrance.gate-waiting *::before, .entrance.gate-waiting *::after { animation-play-state: paused !important; }
+.entrance.gate-waiting { pointer-events: auto; }
+.gate-open-button { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; border: 0; padding: 0; color: #f5dfb5; background: transparent; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gate-open-button:focus-visible { outline: 2px solid #e8c78a; outline-offset: -7px; }
+.gate-open-caption { position: absolute; left: 50%; bottom: max(12%, 56px); transform: translateX(-50%); display: grid; gap: 8px; width: max-content; max-width: calc(100% - 36px); padding: 15px 24px; border: 1px solid #c5a16b99; outline: 1px solid #c5a16b35; outline-offset: 4px; background: linear-gradient(135deg,#55142aee,#290812f5); box-shadow: 0 3px 16px #1c050c99, inset 0 0 12px #d7ac6020; border-radius: 2px; text-align: center; font-family: var(--serif); font-size: clamp(23px, 4.2vw, 34px); line-height: 1.24; font-weight: 600; }
+.gate-open-caption [lang=bn] { font-family: var(--bangla); font-size: calc(1em - 2px); line-height: 1.45; font-weight: 600; }
+.gate-open-button:active .gate-open-caption { background: #641e35; }
+html.gate-active .audio-dock, html.gate-active .skip { visibility: hidden; }
+@media (max-height: 420px) { .gate-open-caption { bottom: 6%; padding: 8px 16px; font-size: clamp(18px, 4.2vw, 25px); } }
+@media (prefers-reduced-motion: reduce) { html.gate-active .entrance.gate-waiting:not([hidden]) { display: block !important; opacity: 1; visibility: visible; } }

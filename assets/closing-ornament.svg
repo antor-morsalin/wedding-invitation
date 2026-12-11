@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 392 56">
+  <defs>
+    <linearGradient id="g" x2="1" y2=".4"><stop stop-color="#8d622e"/><stop offset=".25" stop-color="#bd9554"/><stop offset=".51" stop-color="#a17536"/><stop offset=".7" stop-color="#ceb37a"/><stop offset="1" stop-color="#80582e"/></linearGradient>
+    <g id="scroll" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M1 27h59q16 0 25-6c11-7 20-5 30 0 12 7 20 10 33 8l19-2M15 31h47q16 0 28-6c10-4 16-3 25 1 12 7 29 8 40 3"/>
+      <path d="M64 27q16-2 21-15 6 8-7 13M90 19c8-14 19-13 21-8-8 4-14 6-21 8ZM121 25q7-10 18-9-3 8-18 9ZM142 29q13 1 20 9-14 0-20-9Z"/>
+      <circle cx="4" cy="27" r="1.5"/><circle cx="154" cy="24" r="1.4"/>
+    </g>
+    <g id="leaf"><path d="M0-5q-6-6 0-12 6 6 0 12Z"/><path d="M0-7v-7" stroke-width=".55"/></g>
+  </defs>
+  <g stroke="url(#g)" stroke-width="1.25" fill="none">
+    <use xlink:href="#scroll"/><use xlink:href="#scroll" transform="translate(392) scale(-1 1)"/>
+    <g transform="translate(196 28)">
+      <path d="m0-25 7 8 11-1-1 11 8 7-8 7 1 11-11-1-7 8-7-8-11 1 1-11-8-7 8-7-1-11 11 1Z"/>
+      <path d="m0-21 15 6 6 15-6 15-15 6-15-6-6-15 6-15Z" stroke-width=".75"/>
+      <use xlink:href="#leaf"/><use xlink:href="#leaf" transform="rotate(45)"/><use xlink:href="#leaf" transform="rotate(90)"/><use xlink:href="#leaf" transform="rotate(135)"/>
+      <use xlink:href="#leaf" transform="rotate(180)"/><use xlink:href="#leaf" transform="rotate(225)"/><use xlink:href="#leaf" transform="rotate(270)"/><use xlink:href="#leaf" transform="rotate(315)"/>
+      <circle r="3.1" fill="#b38b4c"/>
+    </g>
+  </g>
+</svg>
